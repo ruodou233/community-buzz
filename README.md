@@ -14,6 +14,13 @@ git clone https://github.com/ruodou233/smart-buyer.git ~/.claude/skills/smart-bu
 git clone https://github.com/ruodou233/smart-buyer.git ~/.codex/skills/smart-buyer
 ```
 
+已经装过 smart-buyer 的，更新即可：
+
+```bash
+git -C ~/.claude/skills/smart-buyer pull
+git -C ~/.codex/skills/smart-buyer pull
+```
+
 ## License
 
 见 LICENSE。
