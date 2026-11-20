@@ -1,18 +1,18 @@
 ---
 name: community-buzz
 description: |
-  社区热议雷达：给一个话题、产品、人物或事件，跨中英文社区汇总最近在聊什么、热度怎么变、代表性观点和争议，附原帖和计数。
-  用户问“最近大家在说什么”“XX 最近为什么火”“这事社区怎么看”“这个话题凉了没”时使用。要买哪个、选哪个交给 smart-buyer。
+  社区热议雷达：给一个话题、产品、人物或事件，跨中英文社区汇总在聊什么、热度怎么变、代表性观点和争议，也查产品的长期口碑和真实体验，附原帖和计数。
+  用户问“最近大家在说什么”“XX 最近为什么火”“这事社区怎么看”“这个话题凉了没”“社区怎么评价这款产品”“A 和 B 哪个口碑好”时使用。该不该买、选哪个交给 smart-buyer。
 ---
 
 # 社区热议雷达 · Community Buzz
 
-回答“最近大家在说什么”：讲清这段时间社区围绕这个对象发生了哪几件事、热度在涨还是在退、各方怎么说、争什么。不给购买或选型建议；用户要的是该不该买、选哪个时，转用 smart-buyer。
+回答“最近大家在说什么”：讲清这段时间社区围绕这个对象发生了哪几件事、热度在涨还是在退、各方怎么说、争什么。问的是某个产品的口碑、真实体验，或几款产品在社区里的对比时，同样按这套流程采集，重点换成长期使用反馈。不给购买或选型建议；用户要的是该不该买、选哪个时，转用 smart-buyer。
 
 ## 1. 定范围
 
 - **对象**：话题、产品、人物、公司或事件。名字有歧义时先确认指哪个；人物和公司顺手找到官方账号、相关版块或节点。
-- **时间窗**：没说就看近 4 周，按周分 4 段对比。突发事件可以缩到 7 天按天看，用户给了窗口就用用户的。
+- **时间窗**：没说就看近 4 周，按周分 4 段对比。突发事件可以缩到 7 天按天看；问产品口碑、真实体验时默认看近两年，不必分段。用户给了窗口就用用户的。
 - **关键词**：中英文各备一组，包括常用简称、别名和译名；英文社区用英文词搜，中文社区用中文词搜。
 
 ## 2. 选社区
@@ -47,7 +47,7 @@ python3 scripts/pulse.py "中文关键词" --en "english keywords" --subreddits 
 - **B站**：先取 `api.bilibili.com/x/frontend/finger/spi` 的 `b_3` 作为 `buvid3` Cookie，再用 `x/web-interface/search/type?search_type=video&keyword=<词>&order=click&pubtime_begin_s=&pubtime_end_s=`。搜索是模糊匹配，结果要看标题和标签是否真的相关。单个视频用 `x/web-interface/view?bvid=`，评论用 `x/v2/reply?type=1&oid=<aid>&sort=1`。请求间隔一秒以上。
 - **Polymarket**：`gamma-api.polymarket.com/public-search?q=<词>&events_status=active`，看 `outcomePrices`、`oneWeekPriceChange`、`volume1wk`。
 - **中文热榜**：newsnow `newsnow.busiyi.world/api/s?id=<weibo|zhihu|bilibili-hot-search|douyin|toutiao|baidu>`，是第三方公共实例，别高频调用。
-- **小红书、知乎、即刻、linux.do**：要登录态或有反爬，用浏览器在站内搜索。小红书页面间隔 5 到 15 秒、一轮 20 页以内，出现验证码或“安全限制”就停 24 小时；结果数据在 `window.__INITIAL_STATE__.search.feeds`，笔记用带 `xsec_token` 的链接打开。
+- **小红书、知乎、即刻、linux.do**：要登录态或有反爬，用浏览器读。小红书少量搜索（十来个词）可以直接打开 `xiaohongshu.com/search_result?keyword=<词>`，要连续搜很多词时在站内输入框里搜（AI 搜索版首页的输入框是 `textarea[name=aiSearchTextarea]`，回车提交）；页面间隔 5 到 15 秒、一轮 20 页以内，出现验证码或“安全限制”就停 24 小时；结果数据在 `window.__INITIAL_STATE__.search.feeds`（Vue ref，数据在 `.value` 或 `._value`，异步加载要等），笔记用带 `xsec_token` 的链接打开。
 
 ## 4. 判热度
 
@@ -64,7 +64,7 @@ python3 scripts/pulse.py "中文关键词" --en "english keywords" --subreddits 
 
 ## 6. 输出
 
-先给一句话结论：最近在聊什么、热度往哪走。再按需取舍下面的部分：
+先给一句话结论：最近在聊什么、热度往哪走。问的是产品口碑时，结论写大家用下来怎么样，正文按具体体验、长期反馈、比较和争议来摆，热度走势可以省。再按需取舍下面的部分：
 
 ```markdown
 ## {对象}：最近 {N} 周社区在聊什么

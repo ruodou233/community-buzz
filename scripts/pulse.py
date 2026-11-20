@@ -62,7 +62,10 @@ def norm_url(url):
     if not url:
         return ""
     p = urllib.parse.urlsplit(url)
-    return (p.netloc.lower().removeprefix("www.") + p.path.rstrip("/")).lower()
+    key = (p.netloc.lower().removeprefix("www.") + p.path.rstrip("/")).lower()
+    # 保留查询串：YouTube watch?v=、HN item?id= 都靠它区分；去掉 utm_ 跟踪参数
+    query = "&".join(sorted(kv for kv in p.query.split("&") if kv and not kv.startswith("utm_")))
+    return key + ("?" + query if query else "")
 
 
 def mentions(query, text):

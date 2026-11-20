@@ -11,13 +11,14 @@ Find out what people have been saying about a topic lately: discussion volume ov
 - **热度凉了没**：“这个话题还有人在聊吗？”按周对比同一社区的新帖量和互动量，说清是持续升温、一波就过，还是已经降温。
 - **见人之前补课**：“明天要见某个创始人，他最近在忙什么？”汇总他本人的发帖和社区对他的讨论。
 - **中英文社区温差**：“这个产品在国外和国内的讨论差在哪？”同一件事，HN 和 V2EX、Reddit 和 B站的关注点经常不一样，放在一起看。
+- **产品口碑**：“社区怎么评价这款耳机？”“A 和 B 哪个真实口碑更好？”从爱好者社区里找达到门槛的讨论，把具体体验、长期反馈、比较和争议摆出来，每条附来源、时间和采集时的正向计数。
 
 ## 和 smart-buyer 的分工
 
-- **community-buzz**：最近大家在说什么。对象可以是话题、产品、人物、公司或事件，看的是近期讨论、热度变化和观点分布，不给购买建议。
-- **[smart-buyer](https://github.com/ruodou233/smart-buyer)**：该不该买、选哪个。先定评价标准、查常见坑，再核实价格和长期口碑，给出推荐。产品的长期真实口碑也在那边查。
+- **community-buzz**：社区里在说什么。对象可以是话题、产品、人物、公司或事件，看的是近期讨论、热度变化、观点分布，以及产品的长期口碑和真实体验，不给购买建议。
+- **[smart-buyer](https://github.com/ruodou233/smart-buyer)**：该不该买、选哪个。先定评价标准、查常见坑，再核实价格，给出推荐；要看社区口碑时用本 skill 取讨论，再按它自己的门槛判断。
 
-一个问“最近”，一个问“值不值”。两个都装，Agent 会按问题挑。
+一个问“大家怎么说”，一个问“值不值、选哪个”。两个都装，Agent 会按问题挑。
 
 ## 怎么判断热度
 
@@ -45,7 +46,7 @@ git clone https://github.com/ruodou233/community-buzz.git ~/.claude/skills/commu
 Codex：
 
 ```bash
-git clone https://github.com/ruodou233/community-buzz.git ~/.codex/skills/community-buzz
+git clone https://github.com/ruodou233/community-buzz.git ~/.agents/skills/community-buzz
 ```
 
 也可以用 `npx skills add ruodou233/community-buzz -g`。
@@ -57,6 +58,7 @@ git clone https://github.com/ruodou233/community-buzz.git ~/.codex/skills/commun
 | 2026-07-21 | 首次开源：社区口碑挖掘，原生正向计数门槛 |
 | 2026-10-12 | 口碑挖掘并入 smart-buyer，本仓归档 |
 | 2026-11 | 重新启用，改做“最近大家在说什么”：跨社区热度走势、事件归并、代表观点；加入 `pulse.py` |
+| 2026-11-20 | 产品口碑从 smart-buyer 移回本仓；`pulse.py` 归一链接时保留查询串，不同的 YouTube 视频、HN 帖子不再被当成同一条 |
 
 ## 反馈与作者
 
