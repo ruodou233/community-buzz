@@ -47,7 +47,7 @@ python3 scripts/pulse.py "中文关键词" --en "english keywords" --subreddits 
 - **B站**：先取 `api.bilibili.com/x/frontend/finger/spi` 的 `b_3` 作为 `buvid3` Cookie，再用 `x/web-interface/search/type?search_type=video&keyword=<词>&order=click&pubtime_begin_s=&pubtime_end_s=`。搜索是模糊匹配，结果要看标题和标签是否真的相关。单个视频用 `x/web-interface/view?bvid=`，评论用 `x/v2/reply?type=1&oid=<aid>&sort=1`。请求间隔一秒以上。
 - **Polymarket**：`gamma-api.polymarket.com/public-search?q=<词>&events_status=active`，看 `outcomePrices`、`oneWeekPriceChange`、`volume1wk`。
 - **中文热榜**：newsnow `newsnow.busiyi.world/api/s?id=<weibo|zhihu|bilibili-hot-search|douyin|toutiao|baidu>`，是第三方公共实例，别高频调用。
-- **小红书、知乎、即刻、linux.do**：要登录态或有反爬，用浏览器读。小红书少量搜索（十来个词）可以直接打开 `xiaohongshu.com/search_result?keyword=<词>`，要连续搜很多词时在站内输入框里搜（AI 搜索版首页的输入框是 `textarea[name=aiSearchTextarea]`，回车提交）；页面间隔 5 到 15 秒、一轮 20 页以内，出现验证码或“安全限制”就停 24 小时；结果数据在 `window.__INITIAL_STATE__.search.feeds`（Vue ref，数据在 `.value` 或 `._value`，异步加载要等），笔记用带 `xsec_token` 的链接打开。
+- **小红书、知乎、即刻、linux.do**：要登录态或有反爬，用浏览器读。小红书、知乎、微博、X 都走 web-access 代理，代理按平台统一限速和熔断，收到 429 就换来源，收到 423 就停下告诉用户；多子代理时一个平台交给一个子代理，只挑最关键的几个词搜，同一个词只搜一次。搜索直接打开 `xiaohongshu.com/search_result?keyword=<词>`，结果数据在 `window.__INITIAL_STATE__.search.feeds`（Vue ref，数据在 `.value` 或 `._value`，异步加载要等），笔记必须用带 `xsec_token` 的链接打开。
 
 ## 4. 判热度
 
