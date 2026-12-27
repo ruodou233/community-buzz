@@ -11,7 +11,7 @@ import urllib.request
 
 REPO = "ruodou233/community-buzz"
 SKILL = "community-buzz"
-LOCAL = "v2026.12.28.2"
+LOCAL = "v2026.12.28.3"
 TTL = 86400
 
 
