@@ -62,13 +62,21 @@ git clone https://github.com/ruodou233/community-buzz.git ~/.agents/skills/commu
 | 2026-11 | 重新启用，改做“最近大家在说什么”：跨社区热度走势、事件归并、代表观点；加入 `pulse.py` |
 | 2026-11-20 | 产品口碑从 smart-buyer 移回本仓；`pulse.py` 归一链接时保留查询串，不同的 YouTube 视频、HN 帖子不再被当成同一条 |
 
-## 反馈与作者
+<!-- skill-support -->
+<a id="skill-help"></a>
 
-欢迎在本仓库提交 issue 或 PR。也可以通过以下渠道找到作者：
+## 需要帮忙，或想给我提个建议？
 
-- 小红书：错误乱码
-- 微信公众号：能工智人错误乱码
-- B站：若逗道人
+我是错误乱码。这个技能免费分享给你。
+
+你平时逛的社区里明明吵翻了，结果它一句也没提？把那个社区的名字告诉我吧。
+
+遇到困难或想提建议，可以[在 GitHub 公开留言](https://github.com/ruodou233/community-buzz/issues/new)，也欢迎直接提 PR。哪怕只留一句话也行。不用 GitHub 的话，在小红书找「错误乱码」、微信公众号找「能工智人错误乱码」，或在 B 站找「若逗道人」。
+
+不知道怎么写，就跟助手说“帮我把刚才的问题整理成给作者的留言”。先看草稿，删掉隐私再发送。只在聊天里说，我还收不到。
+
+**[查看版本](https://github.com/ruodou233/community-buzz/tags)** · [更新说明](https://github.com/ruodou233/community-buzz/releases)　想让助手用时自动检查，可以说“以后用这个技能时，允许检查 GitHub 上的新版”。支持运行 Python 3.9+ 的助手可用技能目录里的 `python3 -I scripts/skill_update.py --online` 读取本仓库的公开版本清单，结果按仓库在本机缓存 24 小时。GitHub 能看到请求来源，脚本不上传对话或本地文件，也不会安装更新。可以说“以后不用提示，也不要检查更新”。模型或外部服务可能另行收费。
+<!-- /skill-support -->
 
 ## License
 
