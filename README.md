@@ -1,13 +1,15 @@
 # 社区热议雷达｜Community Buzz
 
-Find out what people have been saying about a topic lately: discussion volume over recent weeks, the stories behind the spikes, and the representative takes, across Chinese and English communities.
+一个话题刷了一整天，到底是真火了，还是我关注的这群人聊得欢？
 
-想知道一件事最近在社区里聊成什么样，往往要把 HN、Reddit、V2EX、B站、小红书、知乎挨个翻一遍，还分不清是真火了还是只在一个圈子里热。`community-buzz` 帮 Agent 跨中英文社区查最近几周的讨论：热度在涨还是在退，是哪几件事带起来的，各方怎么说、争什么，每条都附原帖、时间和计数。
+我会让 `community-buzz` 去几个中英文社区翻翻，看看最近四周哪儿的帖子多了起来，那阵子大家在聊什么。要是有人反驳，点回原帖就能看见他怎么说的。
+
+Find out what people have been saying about a topic lately: discussion volume over recent weeks, the stories behind the spikes, and the representative takes, across Chinese and English communities.
 
 ## 可以拿来问什么
 
 - **最近为什么火**：“DeepSeek 最近怎么又上热搜了？”找出带起热度的那几件事，按时间排好，附上各社区的原帖。
-- **一件事社区怎么看**：“Claude Code 那个隐私问题，开发者社区怎么看？”把主流看法、担忧、反驳和段子分开摆，注明各自在哪说的、多少人认同。
+- **一件事社区怎么看**：“Claude Code 那个隐私问题，开发者社区怎么看？”把主流看法、担忧、反驳和段子分开摆，注明各自在哪说的、当时有多少赞或回复。
 - **热度凉了没**：“这个话题还有人在聊吗？”按周对比同一社区的新帖量和互动量，说清是持续升温、一波就过，还是已经降温。
 - **见人之前补课**：“明天要见某个创始人，他最近在忙什么？”汇总他本人的发帖和社区对他的讨论。
 - **中英文社区温差**：“这个产品在国外和国内的讨论差在哪？”同一件事，HN 和 V2EX、Reddit 和 B站的关注点经常不一样，放在一起看。
